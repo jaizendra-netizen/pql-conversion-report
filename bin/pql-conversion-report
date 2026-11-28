@@ -1,0 +1,14 @@
+#!/usr/bin/env lua
+local dir = arg[0]:match("^(.*)/bin/[^/]*$") or "."
+package.path = dir .. "/?.lua;" .. dir .. "/?/init.lua;" .. package.path
+local M = require("pql_conversion_report")
+if not arg[1] or arg[1] == "-h" or arg[1] == "--help" then
+  io.stderr:write("usage: pql-conversion-report sources.csv\nCSV columns: source, signups, pqls, paid. More: https://www.onegtmlab.dev/glossary/product-led-growth\n")
+  os.exit(2)
+end
+local f, err = io.open(arg[1], "r")
+if not f then io.stderr:write("error: " .. tostring(err) .. "\n"); os.exit(1) end
+local text = f:read("a"); f:close()
+local ok, rows = pcall(M.from_csv, text)
+if not ok then io.stderr:write("error: " .. tostring(rows):gsub("^[^:]*:%d+: ", "") .. "\n"); os.exit(1) end
+io.write(M.render(rows))
