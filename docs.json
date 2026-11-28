@@ -1,0 +1,10 @@
+{
+  "name": "pql-conversion-report",
+  "description": "Lua library and command line tool: signup to PQL to paid conversion rates by source.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}
